@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Work+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, honest, a little playful, like a bedroom demo shared with a friend
+/* one song, its parts listed with time stamps like a lyric video
+   VOICE: warm, honest, a little playful, like a bedroom demo shared with a friend
    IDEA: an unreleased cassette tape, each part of the letter is a track on side A
    PICTURE: a hand-labelled demo cassette whose reels turn while a track plays
    COLOUR and TYPE: white paper and black ink, Vietnam red label, Anton for track titles, Literata for the letter
@@ -86,7 +87,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 36px;font-size:13p
   <h1 class="disp">Message to the “Me” I’m Becoming</h1>
   <p class="by">An unreleased track by Nolan // Highkhoi, written as a letter to my future self</p>
   <button class="play ui" id="start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Press play</button>
-  <span class="hint ui">Nine tracks · about 8 minutes of reading</span>
+  <span class="hint ui">One song in nine parts · about 8 minutes of reading</span>
  </div>
  <svg class="tape" id="bigtape" viewBox="0 0 560 360" role="img" aria-label="A demo cassette labelled Nolan // Highkhoi, Message to the Me I'm Becoming">
   <defs>
@@ -159,7 +160,8 @@ const tracks=[
   'The distance is still called action. Keep walking. I am right behind you. Our community is still around you and our family is always by your side!']}
 ];
 const words=t=>t.p.join(" ").replace(/<[^>]+>/g,"").split(/\s+/).length+(t.hook?12:0);
-const dur=t=>{const s=Math.round(words(t)/230*60);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const secs=tracks.map(t=>Math.round(words(t)/230*60));const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const stamp=secs.map((_,i)=>fmt(secs.slice(0,i).reduce((a,b)=>a+b,0)));
 
 const big=document.getElementById("bigtape");
 const inner=document.createElementNS("http://www.w3.org/2000/svg","g");inner.id="bigtapeinner";
@@ -170,20 +172,20 @@ const spin=(svg,on)=>{try{on&&!still?svg.unpauseAnimations():svg.pauseAnimations
 spin(big,false);spin(mini,false);
 const list=document.getElementById("tracks"),main=document.getElementById("main");
 
-list.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="n"><span>${i+1}</span></span><span class="t">${t.label}${t.title?" · "+t.title:""}</span><span class="d">${dur(t)}</span></button></li>`).join("");
+list.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="n"><span>${i+1}</span></span><span class="t">${t.label}${t.title?" · "+t.title:""}</span><span class="d">${stamp[i]}</span></button></li>`).join("");
 
 function show(i,focus){
  const t=tracks[i];document.body.classList.add("on");spin(mini,true);spin(big,false);
  list.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i?"true":"false"));
  const cur=list.querySelector(`[data-i="${i}"]`);if(cur&&window.innerWidth<=860)cur.scrollIntoView({block:"nearest",inline:"center"});
  main.innerHTML=`<div class="fade ${t.hook?"hook":""}">
-  <p class="label ui">Track ${i+1} of ${tracks.length} · ${t.label}</p>
+  <p class="label ui">${stamp[i]} · Part ${i+1} of ${tracks.length} · ${t.label}</p>
   <div class="bar"><i style="width:${(i+1)/tracks.length*100}%"></i></div>
   ${t.hook?`<blockquote>“${HOOK}”</blockquote>`:`<h2 class="disp">${t.title}</h2>`}
   ${t.p.map(x=>`<p>${x}</p>`).join("")}
   ${t.end?`<p class="sign">Love,<br>Khoi Tran, the 2026 version (still learning, still pressing upload)</p>
    <div class="links ui"><a href="${YT}">Nolan // Highkhoi on YouTube</a><a href="${S28}">“28” (demo, 2021)</a><a href="${BTM}">“BABY TELL ME” ft. eMTi</a><a href="${LI}">Khoi Tran on LinkedIn</a></div>`:""}
-  <nav class="step ui"><button class="prev" ${i===0?"disabled":""}>← Previous</button><button class="next">${i===tracks.length-1?"Play again ↺":"Next track →"}</button></nav>
+  <nav class="step ui"><button class="prev" ${i===0?"disabled":""}>← Previous</button><button class="next">${i===tracks.length-1?"Play again ↺":"Next part →"}</button></nav>
  </div>`;
  main.querySelector(".prev").onclick=()=>go(i-1);
  main.querySelector(".next").onclick=()=>go(i===tracks.length-1?0:i+1);
