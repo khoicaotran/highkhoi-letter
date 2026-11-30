@@ -59,7 +59,8 @@ main p{margin:0 0 1.15em}
 .hook blockquote{margin:0 0 30px;padding:26px 0 26px 24px;border-left:6px solid var(--red);font:400 clamp(30px,4.4vw,46px)/1.12 "Anton",Impact,sans-serif;text-wrap:balance}
 .greet{font-style:italic;font-size:19px}
 .sign{margin-top:28px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.lbl{font-size:13px;color:var(--soft);margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
 .links a:hover{border-color:var(--red);color:var(--red-ink)}
 .bar{height:4px;background:var(--line);border-radius:4px;margin:6px 0 22px;overflow:hidden}
@@ -184,7 +185,7 @@ function show(i,focus){
   ${t.hook?`<blockquote>“${HOOK}”</blockquote>`:`<h2 class="disp">${t.title}</h2>`}
   ${t.p.map(x=>`<p>${x}</p>`).join("")}
   ${t.end?`<p class="sign">Love,<br>Khoi Tran, the 2026 version (still learning, still pressing upload)</p>
-   <div class="links ui"><a href="${YT}">Nolan // Highkhoi on YouTube</a><a href="${S28}">“28” (demo, 2021)</a><a href="${BTM}">“BABY TELL ME” ft. eMTi</a><a href="${LI}">Khoi Tran on LinkedIn</a></div>`:""}
+   <p class="lbl ui">Listen and connect</p><div class="links ui"><a href="${YT}">Nolan // Highkhoi on YouTube</a><a href="${S28}">“28” (demo, 2021)</a><a href="${BTM}">“BABY TELL ME” ft. eMTi</a><a href="${LI}">Khoi Tran on LinkedIn</a></div>`:""}
   <nav class="step ui"><button class="prev" ${i===0?"disabled":""}>← Previous</button><button class="next">${i===tracks.length-1?"Play again ↺":"Next part →"}</button></nav>
  </div>`;
  main.querySelector(".prev").onclick=()=>go(i-1);
